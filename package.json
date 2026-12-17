@@ -15,9 +15,9 @@
   },
   "devDependencies": {
     "@trpc/openapi": "11.18.0-alpha",
-    "prettier": "^3.9.10",
-    "tsx": "^4.19.3",
-    "turbo": "^2.11.9",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "turbo": "^2.11.14",
     "typescript": "^6.0.3"
   },
   "engines": {
