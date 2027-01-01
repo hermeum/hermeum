@@ -43,7 +43,10 @@ function model() {
   const baseURL = config.openaiBaseUrl ? { baseURL: config.openaiBaseUrl } : {};
   const apiKey = config.openaiApiKey ? { apiKey: config.openaiApiKey } : {};
   openai ??= createOpenAI({ ...baseURL, ...apiKey });
-  return openai(config.openaiModel);
+  // A custom base URL usually means an OpenAI-compatible server (vLLM, Ollama,
+  // LiteLLM). Those don't keep Responses API state, so follow-up requests that
+  // send item_reference inputs fail with 400. Use Chat Completions there.
+  return config.openaiBaseUrl ? openai.chat(config.openaiModel) : openai(config.openaiModel);
 }
 
 const usecase = new ChatUseCase();
